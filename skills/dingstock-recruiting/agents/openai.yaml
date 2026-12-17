@@ -1,0 +1,4 @@
+interface:
+  display_name: "盯潮招聘"
+  short_description: "通过个人招聘 MCP 查询待办、岗位与候选人，按真实权限办理招聘流程"
+  default_prompt: "使用 $dingstock-recruiting 通过 dingstock_recruiting MCP 处理我的招聘需求，咨询时直接说明，需要查询或办理时按实际权限和回执回答。"
