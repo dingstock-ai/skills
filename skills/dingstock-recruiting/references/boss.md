@@ -37,7 +37,7 @@
 - **同步会话并核实扩展回执**：结果未知时按 get_boss_operation 核实；operation结果UNKNOWN先查，不重复同步。
 - **求简历并核实**：结果未知时按 get_boss_operation 核实；已受理不等于候选人已发送简历。
 - **同步指定附件简历并追踪接入**：结果未知时按 get_boss_operation → search_resume_library → get_resume_intake 核实；platformMessageId来自附件列表；同步成功与解析成功分别核实。
-- **处理BOSS原绑定申请不合适**：结果未知时按 get_boss_unsuitable_context 核实；pendingId=unsuitablePendingId；明确选原绑定applicationIds；含隐藏申请不扩大处理集；IGNORE/RETRY/标记按实际schema action。
+- **处理BOSS原绑定申请不合适**：结果未知时按 get_boss_unsuitable_context 核实；pendingId=unsuitablePendingId；明确选原绑定applicationIds；含隐藏申请不扩大处理集；action 只用 reject（需选定申请）或 ignore（不传申请列表，先核对 canIgnore）。
 - **核实授权账号及会话**：指定账号时用选中的externalAccountId筛会话；未指定账号可直接检索会话；附件有明确读取需求时另查。
 - **执行获准BOSS同步并核实**：结果未知时按 get_boss_operation 核实；ADMIN具有boss:execute仍受逐账号权限；不因此获得screening:analyze。
 - **读取申请或人才关联BOSS聊天**：kind=APPLICATION时id=applicationId；TALENT时先search_talents/get_talent，id=talentId；按nextCursor翻页，长消息用id+textVersion续读。

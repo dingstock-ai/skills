@@ -37,7 +37,7 @@
 - **人工维护画像标签**：结果未知时按 get_talent 核实；expectedRevisionNumber=tagRevision；人工增删应保留。
 - **重新生成画像标签**：结果未知时按 get_talent 核实；同请求键；读tagRevision和标签核实，不重复触发生成。
 - **人才申请另一岗位**：结果未知时按 get_application 核实；resumeDocumentId取人才已确认resumes.items[].documentId；不默认用任意最新文件。
-- **结束申请后重新申请**：结果未知时按 get_application 核实；allowReapply仅用户明确重申时；新episode与旧记录分开。
+- **结束申请后重新申请**：结果未知时按 get_application 核实；仅用户明确要求重新申请时办理，参数与另申岗位相同；新申请与旧记录分开。
 
 共享人才池治理仍用原网页；没有对应注册工具就停止。
 

@@ -33,23 +33,15 @@ HR可带reviewId精确读取原人工异常（含已归档）；queue保留必�
 - **retry_manual_review**：先读 `list_my_work_queue`；准备 `claim_manual_review`；当前HR；已本人领取且IN_PROGRESS，allowedActions含RETRY_MANUAL_REVIEW；重试目标仍支持且原键未变。
 - **resolve_manual_review**：先读 `list_my_work_queue`；准备 `claim_manual_review.status`；当前HR；已本人领取且IN_PROGRESS，allowedActions含RESOLVE_MANUAL_REVIEW；恢复事实已由用户核实。
 - **close_manual_review**：先读 `list_my_work_queue`；准备 `claim_manual_review.status`；当前HR；已本人领取且IN_PROGRESS，allowedActions含CLOSE_MANUAL_REVIEW；关闭原因/无需恢复由用户确认。
-
-- **查看并认领人工异常的补充条件**：首次列表定位reviewId，再以reviewId精确读取单项。
-
-- **重试可恢复人工异常的补充条件**：首次列表定位reviewId，再以reviewId精确读取单项。
-
-- **标记已解决或关闭人工异常的补充条件**：首次列表定位reviewId，再以reviewId精确读取单项。
-
-- **明确关闭无需恢复的异常的补充条件**：首次列表定位reviewId，再以reviewId精确读取单项。
+- 人工异常：首次用列表定位 reviewId，之后以 reviewId 精确读取单项。
 
 ## 未知时核实与边界
 
+人工异常结果未知时，带 reviewId 重读 list_my_work_queue（含终态、allowedActions、latestAttempt），缺回执不推定成功。
+
 - **认领待关联邮件到岗位**：结果未知时按 search_resume_library 核实；get_my_work指定待认领邮件事项；重读mailSource/claimOptions，不猜收件人或岗位。
 - **忽略待关联邮件**：结果未知时按 list_my_work_queue 核实；COMPLETED核实；当前队列消失仅是辅助证据，结合写回claimId/status。
-- **查看并认领人工异常**：结果未知时按 list_my_work_queue(reviewId) 核实；带reviewId重读list_my_work_queue，包含终态、allowedActions、latestAttempt；缺回执不推定成功
-- **重试可恢复人工异常**：结果未知时按 list_my_work_queue(reviewId) 核实；带reviewId重读list_my_work_queue，包含终态、allowedActions、latestAttempt；缺回执不推定成功
 - **标记已解决或关闭人工异常**：结果未知时按 list_my_work_queue(reviewId) 核实；已领取后按真实处理事实解决；close_manual_review为独立关闭分支，不把两者混为成功恢复。
-- **明确关闭无需恢复的异常**：结果未知时按 list_my_work_queue(reviewId) 核实；带reviewId重读list_my_work_queue，包含终态、allowedActions、latestAttempt；缺回执不推定成功
 
 账号邮箱配置仍用原网页；异常详情不足或无持久回执时不得以队列消失认定成功。
 

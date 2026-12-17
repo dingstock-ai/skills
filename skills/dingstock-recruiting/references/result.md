@@ -38,12 +38,14 @@ expectedSalary（人工值）、currentResume.documentId/versionId/applicationRe
 
 ## 未知时核实与边界
 
-- **末轮通过后发布面试已通过**：结果未知时按 get_application → get_application_notification_timeline 核实；使用get_application.candidateResultPublications核实原发布人、生效时间、取消状态；无场次也可读编号
+发布、取消、改时、更正结果未知时，都用 get_application.candidateResultPublications 核实原发布人、生效时间、取消状态（无场次也可读）。
+
+- **末轮通过后发布面试已通过**：结果未知时按 get_application → get_application_notification_timeline 核实
 - **有场次的内部结案对外发布结束**：结果未知时按 get_application → get_application_notification_timeline 核实；conclusion=RECRUITMENT_ENDED；内部原因不向候选人披露。
-- **无场次申请发布结束**：结果未知时按 get_application → get_application_notification_timeline 核实；使用get_application.candidateResultPublications核实原发布人、生效时间、取消状态；无场次也可读编号
-- **取消未生效结果预约**：结果未知时按 get_application 核实；使用get_application.candidateResultPublications核实原发布人、生效时间、取消状态；无场次也可读编号
-- **修改结果预约生效时间**：结果未知时按 get_application 核实；使用get_application.candidateResultPublications核实原发布人、生效时间、取消状态；无场次也可读编号
-- **更正已生效候选人结论**：结果未知时按 get_application → get_application_notification_timeline 核实；使用get_application.candidateResultPublications核实原发布人、生效时间、取消状态；无场次也可读编号
+- **无场次申请发布结束**：结果未知时按 get_application → get_application_notification_timeline 核实
+- **取消未生效结果预约**：结果未知时按 get_application 核实
+- **修改结果预约生效时间**：结果未知时按 get_application 核实
+- **更正已生效候选人结论**：结果未知时按 get_application → get_application_notification_timeline 核实
 - **治理核对现有申请及场次**：ADMIN只按原场次权限治理读取，不返回仅当前负责HR可见的candidateResultPublications，也不能代发布、取消或改时。
 
 候选人本人登录、签署和接受仍用本人入口；生效预约、正式结论、通知和已读分别核实。
