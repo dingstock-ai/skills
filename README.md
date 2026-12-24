@@ -1,10 +1,33 @@
 # 盯潮 Agent Skills
 
-盯潮应用的 Agent 技能集合。当前提供招聘技能，可查询待办、岗位和候选人，并按当前账号权限办理招聘流程。
+盯潮应用的 Agent 技能集合。提供招聘和财务技能。按需安装对应技能，并在相应业务系统的「AI 接入」中获取个人 MCP 配置。
 
-## 快速开始
+## 财务技能快速开始
 
-选择你使用的客户端。每种接入都需要安装招聘技能，并配置个人招聘 MCP 连接。
+只安装所需客户端对应的技能。以下命令在项目目录执行，需要 Git 和 Node.js 22.20 或更新版本。
+
+**Codex**
+
+```sh
+npx skills@latest add dingstock-ai/skills --skill dingstock-finance --agent codex
+```
+
+**Claude Code**
+
+```sh
+npx skills@latest add dingstock-ai/skills --skill dingstock-finance --agent claude-code
+```
+
+**豆包工作和其他客户端**
+
+按客户端支持的方式安装完整的 [财务技能目录](skills/dingstock-finance)，保留 `SKILL.md` 和 `references/`。豆包工作也可从财务系统「AI 接入」下载 `dingstock-finance.zip`，在「插件·技能」中上传。
+
+**连接与验证**
+
+1. 在财务系统「AI 接入」选择对应客户端，按页面说明添加个人财务 MCP 连接。仅在本机私有设置中填写令牌，切勿把令牌粘贴到对话或提交到仓库。
+2. 打开新会话，确认能发现 `dingstock-finance` 和财务 MCP 工具。试问「请用财务技能查看我当前可查询的组织范围」。使用 `query_finance_access` 的 `self_scope` 视图进行只读验证。可见范围由财务系统决定。
+
+## 招聘技能快速开始
 
 ### Codex
 
@@ -48,11 +71,12 @@
 
 | 技能 | 适用场景 | 依赖 |
 | --- | --- | --- |
+| [dingstock-finance](skills/dingstock-finance/SKILL.md) | 只读查询余额、收支、流水、账户和预警，分析资金趋势 | 已认证的盯潮财务 MCP 连接 |
 | [dingstock-recruiting](skills/dingstock-recruiting/SKILL.md) | 查看招聘待办、岗位进度和候选人信息，提交筛选反馈、安排面试及办理后续流程 | 已认证的盯潮招聘 MCP 连接 |
 
 每项技能位于 `skills/<技能名>/`，从该目录的 `SKILL.md` 开始阅读。
 
 ## 更新
 
-- **Codex 和 Claude Code** 在原安装目录运行 `npx skills@latest update dingstock-recruiting --project`。如需跨项目使用，可在初次安装命令中加 `--global`，更新时也用 `--global` 代替 `--project`。
+- **Codex 和 Claude Code** 在原安装目录按需运行 `npx skills@latest update dingstock-finance --project` 或 `npx skills@latest update dingstock-recruiting --project`。如需跨项目使用，可在初次安装命令中加 `--global`，更新时也用 `--global` 代替 `--project`。
 - **豆包工作** 可重新使用上面的 GitHub 安装指令，按客户端提示更新现有技能。通过 ZIP 安装的用户可从「AI 接入」下载最新版并在豆包工作内更新。
